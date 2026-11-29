@@ -1,0 +1,36 @@
+name = "hl-glance-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret configuration. Secrets are set with `wrangler secret put <NAME>`
+# (see docs/DEPLOY.md): APP_TOKEN, STT_API_KEY, TG_BOT_TOKEN, TG_WEBHOOK_SECRET, HL_AGENT_KEY,
+# and the public wallet addresses WALLET_EVM, WALLET_TON (kept out of the repo)
+[vars]
+MOCK = "0"
+HL_ACCOUNT = ""
+STT_BASE_URL = "https://api.groq.com/openai/v1"
+STT_MODEL = "whisper-large-v3-turbo"
+MAX_ORDER_USD = "1000"
+DEV_TOOLS = "0"
+# Recommended: paper trading on live prices (no exchange key needed).
+# PAPER = "1"
+# Wallet networks (the addresses themselves go in as secrets: wrangler secret put WALLET_TON).
+# WALLET_EVM_NETWORK = "testnet"
+# WALLET_TON_NETWORK = "mainnet"
+# WALLET_DEMO = "1"
+# Odds: auto (Polymarket, else Hyperliquid outcome markets) · polymarket · hyperliquid
+# ODDS_SOURCE = "hyperliquid"
+# MAX_BET_USD = "100"
+
+# Price alerts fire even when the glasses app is closed.
+[triggers]
+crons = ["* * * * *"]
+
+# Telegram link, inbox and alerts. Create once with
+#   npx wrangler kv namespace create HL_GLANCE
+# then uncomment and paste the id. Without it the Worker keeps this state in memory,
+# which is fine locally but is lost when Cloudflare recycles the isolate.
+# [[kv_namespaces]]
+# binding = "HL_GLANCE"
+# id = "paste-the-namespace-id-here"

@@ -1,0 +1,73 @@
+# Local configuration for the API (npm run dev). Copy to .dev.vars (git-ignored):
+#   cp apps/api/.dev.vars.example apps/api/.dev.vars
+# Full guide with screenshots of each step: docs/SECRETS.md. Never commit .dev.vars.
+
+# ─── 1. Mode ─────────────────────────────────────────────────────────────────
+#   MOCK=1            offline demo data: no network, no key (start here)
+#   MOCK=0 + PAPER=1  live Hyperliquid prices, simulated fills in a $10,000 account (free)
+#   MOCK=0            real orders on Hyperliquid testnet (needs section 3)
+MOCK=1
+# PAPER=1
+# PAPER_TESTNET_DATA=1        # paper mode: read testnet prices instead of mainnet
+
+# ─── 2. App token (required) ─────────────────────────────────────────────────
+# Shared between the glasses app and this API. Generate: openssl rand -hex 24
+# Must equal VITE_APP_TOKEN in apps/glasses/.env.local.
+APP_TOKEN=dev-token
+
+# Mock mode only: what each voice command "says" (no speech-to-text key needed).
+# Several phrases separated by | are said in turn: close half|bet 10 dollars on yes
+STT_FAKE_TEXT=close half
+
+# ─── 3. Hyperliquid testnet (only for real testnet orders, MOCK=0 without PAPER) ─
+# HL_ACCOUNT   your main testnet wallet ADDRESS (public)       app.hyperliquid-testnet.xyz
+# HL_AGENT_KEY private key of an API wallet (can trade, cannot withdraw)
+#              create it at app.hyperliquid-testnet.xyz/API, shown once
+# HL_ACCOUNT=0xYourMainTestnetWalletAddress
+# HL_AGENT_KEY=0xYourApiWalletPrivateKey
+# MAX_ORDER_USD=1000          # cap on new risk per order (closes and stops are never capped)
+
+# ─── 4. Speech-to-text (real voice) ──────────────────────────────────────────
+# Groq: console.groq.com → API Keys → Create API Key (starts with gsk_). Free tier is enough.
+# Any OpenAI-compatible endpoint works (OpenAI: https://api.openai.com/v1 + whisper-1).
+# STT_API_KEY=gsk_...
+# STT_BASE_URL=https://api.groq.com/openai/v1
+# STT_MODEL=whisper-large-v3-turbo
+
+# AI reply drafts (optional; off until a chat sends /ai on). The Groq key above is used by default.
+# LLM_API_KEY=
+# LLM_BASE_URL=https://api.groq.com/openai/v1
+# LLM_MODEL=openai/gpt-oss-20b
+
+# ─── 5. Telegram (empty = built-in simulated chat) ───────────────────────────
+# TG_BOT_TOKEN       Telegram → @BotFather → /newbot → copy the token (1234567890:AA...)
+# TG_WEBHOOK_SECRET  openssl rand -hex 24
+# Locally: npm run tg -- poll   (forwards bot messages to this API)
+# TG_BOT_TOKEN=1234567890:AA...
+# TG_WEBHOOK_SECRET=paste-output-of-openssl-rand-hex-24
+
+# ─── 6. Wallets, read-only: PUBLIC addresses only ────────────────────────────
+# Never a private key or a recovery phrase: the API only reads balances.
+# WALLET_EVM  Trust Wallet → Ethereum → Receive → copy (0x…). Read on Arbitrum: ETH + USDC.
+# WALLET_TON  Telegram → Gram Wallet → Receive → copy (UQ…). Read on TON: GRAM.
+# WALLET_EVM=0xYourTrustWalletAddress
+# WALLET_TON=UQYourGramWalletAddress
+# WALLET_EVM_NETWORK=testnet  # testnet = Arbitrum Sepolia, mainnet = Arbitrum One
+# WALLET_TON_NETWORK=mainnet  # Gram Wallet addresses from the Telegram app are mainnet
+# WALLET_DEMO=1               # show sample balances, labelled "demo"
+# TON_API_KEY=                # optional: @tonapibot on Telegram (without it: 1 request/s)
+
+# ─── 7. Prediction markets (public, no key) ──────────────────────────────────
+# Bets are paper bets. Two live sources, both read-only:
+#   Polymarket                  the most traded markets
+#   Hyperliquid outcome markets HIP-4 YES/NO markets, same API as the rest of the app
+# auto (default): Polymarket, and Hyperliquid outcomes when Polymarket can't be reached.
+# ODDS_SOURCE=auto            # or polymarket, hyperliquid
+# Hyperliquid outcome markets: mainnet (default, read-only) or testnet.
+# ODDS_NETWORK=mainnet
+# Sample markets with no network at all, labelled DEMO on the glasses:
+# ODDS_DEMO=1
+# MAX_BET_USD=100
+
+# 1 = keep the Telegram simulator routes when MOCK=0 (always on in mock and paper mode).
+# DEV_TOOLS=0
