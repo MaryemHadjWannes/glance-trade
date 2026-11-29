@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-demo/
+dist-site/
+apps/glasses/site/public/
+*.ehpk
+.wrangler/
+.env
+.env.local
+.dev.vars
+e2e-shots/
+*.log
+.DS_Store
+
+# Simulator screenshots (saved to the working directory)
+glasses_*.png
+*.ehpk
+
+# Python
+__pycache__/
+*.pyc

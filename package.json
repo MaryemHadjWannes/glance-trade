@@ -1,0 +1,52 @@
+{
+  "name": "hyperliquid-glance",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hands-free Hyperliquid trading session for Even Realities G2 smart glasses.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/glasses"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "demo:tg": "node scripts/demo.mjs --telegram",
+    "site": "npm run pack:demo && node scripts/site-assets.mjs && npm run build:site -w @hl-glance/glasses",
+    "deploy:demo": "npm run site && wrangler deploy --assets apps/glasses/dist-site --name hyperliquid-glance-demo --compatibility-date 2025-11-01",
+    "dev": "concurrently -k -n api,app -c blue,green \"npm:dev:api\" \"npm:dev:app\"",
+    "dev:api": "npm run dev -w @hl-glance/api",
+    "dev:app": "npm run dev -w @hl-glance/glasses",
+    "simulate": "evenhub-simulator http://localhost:5173",
+    "build": "npm run build -w @hl-glance/glasses",
+    "pack": "npm run pack -w @hl-glance/glasses",
+    "pack:demo": "npm run pack:demo -w @hl-glance/glasses",
+    "deploy:api": "npm run deploy -w @hl-glance/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "e2e": "bash scripts/e2e.sh",
+    "screens": "node scripts/screens.mjs",
+    "tg": "node scripts/telegram.mjs",
+    "secrets:scan": "bash scripts/secrets-scan.sh",
+    "doctor": "node scripts/doctor.mjs",
+    "simulate:linux": "GDK_BACKEND=x11 evenhub-simulator http://localhost:5173"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.20.5",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07090a" />
+    <title>Glance Trade · by Maryem Hadj Wannes</title>
+    <meta
+      name="description"
+      content="Glance Trade for Even Realities G2: see the one number that matters, act by voice, confirm with one tap. Hyperliquid, Polymarket, Trust Wallet, Gram Wallet and a Telegram desk."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Glance Trade home">
+        <img src="/logo.svg" alt="" width="28" height="28" />
+        <span>Glance Trade</span>
+      </a>
+      <nav>
+        <a href="#demo">Demo</a>
+        <a href="#how">Read &amp; write</a>
+        <a href="#telegram">Telegram</a>
+        <a href="#voice">Voice &amp; AI</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a
+        class="btn btn-ghost"
+        href="https://github.com/MaryemHadjWannes/glance-trade"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+          />
+        </svg>
+        GitHub
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="hero-text">
+          <div class="store">
+            <img class="store-icon" src="/logo.svg" alt="Glance Trade icon" width="112" height="112" />
+            <div>
+              <h1>Glance Trade</h1>
+              <p class="by">By Maryem Hadj Wannes</p>
+              <p class="tagline">Your crypto session, one glance away.</p>
+            </div>
+          </div>
+          <ul class="meta">
+            <li>Even Realities G2</li>
+            <li>Hyperliquid</li>
+            <li>Polymarket</li>
+            <li>Trust Wallet</li>
+            <li>Gram Wallet</li>
+            <li>Telegram bot</li>
+            <li>Groq voice &amp; AI</li>
+          </ul>
+          <p class="lead">
+            One number on your glasses. Say <q>close half</q>, or send the reply drafted for you. One tap
+            confirms.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#demo">Start the guided demo ↓</a>
+            <a class="btn" href="https://www.youtube.com/watch?v=KOj9yySLYOY" target="_blank" rel="noopener"
+              >▶ Watch the video</a
+            >
+            <a class="btn" href="/download/glance-trade-demo.ehpk" download>Download for G2</a>
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <img
+            src="/screens/tg-proposal.png"
+            alt="A trade proposal from Telegram on the glasses: YES or NO"
+          />
+          <figcaption>A trade proposed in Telegram. One tap on YES places it.</figcaption>
+        </figure>
+        <ul class="facts">
+          <li><b>1 tap</b><span>to confirm an order or a bet</span></li>
+          <li><b>2 taps</b><span>to answer Telegram with a drafted reply</span></li>
+          <li><b>4 apps</b><span>Hyperliquid · Polymarket · Trust · Gram</span></li>
+          <li><b>0 keys</b><span>on the phone: testnet, paper, read-only</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ DEMO ============ -->
+      <section id="demo" class="demo">
+        <div class="section-head">
+          <p class="kicker">01 · Live demo</p>
+          <h2>Try it: 9 steps, 3 minutes</h2>
+          <p>
+            The real app runs in this page. Follow the green instruction: only the right button is active.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="glasses-col">
+            <div class="instruction" id="instruction" aria-live="polite">
+              <span class="ins-step" id="insStep">Step 1 / 9</span>
+              <span class="ins-text" id="insText">Loading…</span>
+            </div>
+
+            <div class="stage" id="stage" data-view="lens">
+              <div class="scene" aria-hidden="true"></div>
+              <div class="bridge" aria-hidden="true"></div>
+              <div class="temple" aria-hidden="true"></div>
+              <div class="lens" id="lens">
+                <div class="glare" aria-hidden="true"></div>
+                <div class="hud-box" id="hudBox">
+                  <div class="hud" id="hud" role="img" aria-label="Glasses display"></div>
+                  <div class="g-menu" id="gmenu" hidden></div>
+                  <div class="g-closed" id="gclosed" hidden>
+                    <b>App closed</b><span>Tap to open it again</span>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-tag">
+                <span class="dot"></span><span id="stageLabel">Through the lens · G2 · 576 × 288</span>
+              </div>
+              <div class="view-toggle" role="group" aria-label="Display view">
+                <button type="button" data-view="lens" class="on">Lens</button>
+                <button type="button" data-view="flat">Flat</button>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="ring" role="group" aria-label="R1 ring and temple touchpad">
+                <button type="button" data-pad="up" title="Swipe up (↑)">
+                  <span>▲</span><small>Swipe</small>
+                </button>
+                <button type="button" data-pad="tap" class="main" title="Tap (Space)">
+                  <span>●</span><small>Tap</small>
+                </button>
+                <button type="button" data-pad="down" title="Swipe down (↓)">
+                  <span>▼</span><small>Swipe</small>
+                </button>
+                <button type="button" data-pad="double" title="Double-tap (Esc)">
+                  <span>●●</span><small>Double</small>
+                </button>
+                <button type="button" data-pad="menu" title="Menu (M)">
+                  <span>≡</span><small>Menu</small>
+                </button>
+              </div>
+              <dl class="legend">
+                <div>
+                  <dt>▲ ▼</dt>
+                  <dd>move</dd>
+                </div>
+                <div>
+                  <dt>●</dt>
+                  <dd>open · speak · YES</dd>
+                </div>
+                <div>
+                  <dt>●●</dt>
+                  <dd>back · dismiss</dd>
+                </div>
+                <div>
+                  <dt>≡</dt>
+                  <dd>options of this screen</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="voice">
+              <span class="mic" id="mic" aria-hidden="true"></span>
+              <span>Voice is scripted here. Next phrase:</span>
+              <select id="phrase" aria-label="Next voice phrase"></select>
+            </div>
+          </div>
+
+          <div class="chat-col">
+            <div class="phone">
+              <div class="tg-head">
+                <span class="avatar">GT</span>
+                <div><b>Glance Trade</b><small>bot · you write as Sam</small></div>
+                <span class="sim-tag">simulated</span>
+              </div>
+              <ol class="tg-list" id="tgList" aria-live="polite"></ol>
+              <div class="cmd-menu" id="cmdMenu" hidden></div>
+              <form class="tg-compose" id="tgForm">
+                <button type="button" class="menu-btn" id="cmdBtn" aria-label="Bot commands">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+                  </svg>
+                  Menu
+                </button>
+                <input id="tgInput" autocomplete="off" placeholder="Message" maxlength="200" />
+                <button type="submit" class="send" aria-label="Send">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.99.99 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"
+                    />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="tour" id="tour">
+            <div class="tour-head">
+              <h3>Guided tour</h3>
+              <div class="mode" role="group" aria-label="Demo mode">
+                <button type="button" data-mode="guided" class="on">Guided</button>
+                <button type="button" data-mode="free">Free play</button>
+              </div>
+            </div>
+            <ol class="steps" id="steps"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ READ & WRITE ============ -->
+      <section id="how" class="how">
+        <div class="section-head">
+          <p class="kicker">02 · Read &amp; write</p>
+          <h2>One thing on screen. One tap to act.</h2>
+        </div>
+        <div class="cards3">
+          <article class="card">
+            <h3><span class="tag">Read</span> Live, at a glance</h3>
+            <img src="/screens/read-position.png" alt="One position in full on the glasses" loading="lazy" />
+            <p class="small">Positions, odds, wallets, alerts.</p>
+          </article>
+          <article class="card">
+            <h3><span class="tag">Write</span> Say it</h3>
+            <img src="/screens/write-close-confirm.png" alt="Close half: YES or NO" loading="lazy" />
+            <p class="small"><q>close half</q> · <q>stop at breakeven</q> · <q>bet 10 dollars on yes</q></p>
+          </article>
+          <article class="card">
+            <h3><span class="tag">Safe</span> Nothing without a tap</h3>
+            <img src="/screens/write-close-done.png" alt="Filled, with the time from voice" loading="lazy" />
+            <p class="small">Testnet orders, paper bets, read-only wallets.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ TELEGRAM ============ -->
+      <section id="telegram" class="telegram">
+        <div class="section-head">
+          <p class="kicker">03 · Telegram</p>
+          <h2>Your trading desk, in Telegram</h2>
+          <p>The desk writes in the chat. You decide on the glasses. Everything comes back to the chat.</p>
+        </div>
+
+        <ol class="tg-flow">
+          <li>
+            <b>Link</b><span><code>/start 482913</code>, the code shown on the glasses</span>
+          </li>
+          <li>
+            <b>Propose</b><span><code>/propose close half ETH</code> opens YES / NO</span>
+          </li>
+          <li><b>Approve</b><span>One tap on the glasses, or Confirm in the chat</span></li>
+          <li><b>Report</b><span>Fill, alert, quoted reply or card in the chat</span></li>
+        </ol>
+
+        <div class="tg-grid">
+          <div class="tg-help">
+            <div class="mini-phone">
+              <div class="tg-head">
+                <span class="avatar">GT</span>
+                <div><b>Glance Trade</b><small>bot</small></div>
+              </div>
+              <ol class="tg-list static">
+                <li class="out">
+                  <div class="bubble">
+                    /help<span class="meta">09:41 <i class="ticks">✓✓</i></span>
+                  </div>
+                </li>
+                <li class="in">
+                  <div class="bubble">
+                    <span class="name bot">Glance Trade</span><span id="botHelp"></span
+                    ><span class="meta">09:41</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <p class="caption">The bot's real <code>/help</code>, from the code it runs.</p>
+          </div>
+          <div class="tg-side">
+            <div class="pair">
+              <figure>
+                <img
+                  src="/screens/tg-ai-draft.png"
+                  alt="A Telegram message on the glasses with a drafted reply"
+                  loading="lazy"
+                />
+                <figcaption>A message, with an AI draft</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/screens/tg-alert.png"
+                  alt="A price alert from the chat on the glasses"
+                  loading="lazy"
+                />
+                <figcaption>An alert set in the chat</figcaption>
+              </figure>
+            </div>
+            <ul class="ticks-list">
+              <li>Webhook checked with a secret</li>
+              <li>Orders planned on the server</li>
+              <li>Approve on the glasses or in the chat</li>
+              <li>Replies quote the message</li>
+              <li>Cards forward to any chat</li>
+              <li>AI only after <code>/ai on</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="news">
+          <figure>
+            <img
+              src="/screens/tg-news.png"
+              alt="News about ETH on the glasses, from the chat and Telegram channels"
+              loading="lazy"
+            />
+            <figcaption>Say “ETH news”: the chat and your Telegram channels about ETH</figcaption>
+          </figure>
+          <div>
+            <h3 class="sub-h">News from your channels</h3>
+            <ul class="ticks-list one">
+              <li><code>/news</code> suggests crypto channels, one tap to watch</li>
+              <li><code>/watch @channel</code> adds any public channel</li>
+              <li>Posts naming your coins reach the glasses</li>
+              <li><code>/digest</code>: 6 hours of chat and channels, counted per coin</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VOICE & AI ============ -->
+      <section id="voice" class="ai">
+        <div class="section-head">
+          <p class="kicker">04 · Voice &amp; AI</p>
+          <h2>Speak, read, tap. Powered by Groq.</h2>
+          <p>Models write words. Rules make orders. Your tap sends.</p>
+        </div>
+
+        <h3 class="sub-h">Voice → order</h3>
+        <ol class="pipeline">
+          <li><b>G2 mic</b><span>16 kHz PCM, 6 s max</span></li>
+          <li><b>Worker</b><span>WAV, size checks</span></li>
+          <li class="glow"><b>Groq Whisper</b><span>whisper-large-v3-turbo + trading words</span></li>
+          <li><b>Rules</b><span>“soul” → SOL · close · stop · bet</span></li>
+          <li><b>Server</b><span>live price · limits · order id</span></li>
+          <li><b>YES</b><span>one tap, time shown</span></li>
+        </ol>
+
+        <h3 class="sub-h">Message → AI draft → reply</h3>
+        <ol class="pipeline four">
+          <li><b>Message</b><span>“ETH looks weak, still long?”</span></li>
+          <li><b>Facts</b><span>your ETH position only</span></li>
+          <li class="glow"><b>Groq gpt-oss</b><span>one line, in the message's language</span></li>
+          <li><b>Tap · SEND</b><span>posted, quoting the message</span></li>
+        </ol>
+        <div class="ai-shots">
+          <figure>
+            <img
+              src="/screens/tg-ai-draft.png"
+              alt="A Telegram message on the glasses with an AI DRAFT"
+              loading="lazy"
+            />
+            <figcaption><b>AI DRAFT</b> from your ETH position</figcaption>
+          </figure>
+          <figure>
+            <img src="/screens/tg-ai-reply.png" alt="The AI draft on SEND or NO" loading="lazy" />
+            <figcaption>Tap: SEND, quoted in the chat</figcaption>
+          </figure>
+          <figure>
+            <img src="/screens/tg-ai-draft-fr.png" alt="An AI DRAFT in French" loading="lazy" />
+            <figcaption>Asked in French, drafted in French</figcaption>
+          </figure>
+        </div>
+        <p class="note">
+          Off until <code>/ai on</code>. In this browser, voice is scripted and a scripted stand-in plays the
+          model; the deployed app asks Groq.
+        </p>
+      </section>
+
+      <!-- ============ ARCHITECTURE ============ -->
+      <section id="architecture" class="arch">
+        <div class="section-head">
+          <p class="kicker">05 · Architecture</p>
+          <h2>Keys on the server. Glasses stay simple.</h2>
+        </div>
+        <div class="arch-map">
+          <div class="node">
+            <span class="node-k">Glasses</span>
+            <b>Even G2</b>
+            <ul>
+              <li>576 × 288 display</li>
+              <li>Microphone</li>
+              <li>Touchpad · R1 ring</li>
+            </ul>
+          </div>
+          <div class="link"><span>Bluetooth</span><i></i><small>Even Hub SDK</small></div>
+          <div class="node">
+            <span class="node-k">Phone</span>
+            <b>Glance Trade app</b>
+            <ul>
+              <li>TypeScript · Vite</li>
+              <li>Screens · gestures</li>
+              <li>App token only</li>
+            </ul>
+          </div>
+          <div class="link"><span>HTTPS</span><i></i><small>app token</small></div>
+          <div class="node core">
+            <span class="node-k">Cloudflare Worker</span>
+            <b>Glance Trade API</b>
+            <ul>
+              <li>All API keys</li>
+              <li>Re-pricing · limits</li>
+              <li>KV · cron every minute</li>
+            </ul>
+          </div>
+          <div class="link"><span>APIs</span><i></i><small>server side</small></div>
+          <div class="services">
+            <span>Hyperliquid testnet</span>
+            <span>Hyperliquid outcomes</span>
+            <span>Polymarket</span>
+            <span>Trust Wallet · Arbitrum</span>
+            <span>Gram Wallet · TON</span>
+            <span>Groq Whisper · gpt-oss</span>
+            <span class="tg">Telegram Bot API</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div><b>190</b><span>tests</span></div>
+          <div><b>CI</b><span>on every push</span></div>
+          <div><b>0</b><span>secrets in the app</span></div>
+          <div><b>EN · FR</b><span>voice</span></div>
+        </div>
+      </section>
+
+      <!-- ============ SCREENS ============ -->
+      <section id="gallery" class="gallery">
+        <div class="section-head">
+          <p class="kicker">06 · On the glasses</p>
+          <h2>Every screen</h2>
+        </div>
+        <div class="tabs" role="tablist" id="galleryTabs">
+          <button type="button" class="on" data-tab="read">Read</button>
+          <button type="button" data-tab="write">Write</button>
+          <button type="button" data-tab="tg">Telegram</button>
+        </div>
+        <div class="grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- ============ INSTALL ============ -->
+      <section id="install" class="install">
+        <div class="section-head">
+          <p class="kicker">07 · Install</p>
+          <h2>Three ways to run it</h2>
+        </div>
+        <div class="cards3">
+          <article class="card">
+            <span class="num">1</span>
+            <h3>Browser</h3>
+            <p>Nothing to install.</p>
+            <a class="btn btn-primary btn-sm" href="#demo">Open the demo</a>
+            <p class="sub">Phone layout: <a href="/phone/">/phone</a></p>
+          </article>
+          <article class="card">
+            <span class="num">2</span>
+            <h3>Simulator</h3>
+            <img
+              class="sim-shot"
+              src="/simulator.png"
+              alt="Glance Trade in the Even Hub simulator"
+              loading="lazy"
+            />
+            <pre><code>git clone https://github.com/MaryemHadjWannes/glance-trade
+cd hyperliquid-glance
+npm install
+npm run demo</code></pre>
+          </article>
+          <article class="card">
+            <span class="num">3</span>
+            <h3>Even G2</h3>
+            <ol class="howto">
+              <li><a href="/download/glance-trade-demo.ehpk" download>Download the .ehpk</a></li>
+              <li>
+                Upload it on
+                <a href="https://hub.evenrealities.com" target="_blank" rel="noopener"
+                  >hub.evenrealities.com</a
+                >
+              </li>
+              <li>Even app → Me → Apps → Private builds</li>
+            </ol>
+          </article>
+        </div>
+        <div class="doc-links">
+          <a href="https://github.com/MaryemHadjWannes/glance-trade#readme" target="_blank" rel="noopener"
+            ><b>README</b><span>Features and setup</span></a
+          >
+          <a
+            href="https://github.com/MaryemHadjWannes/glance-trade/blob/main/docs/ARCHITECTURE.md"
+            target="_blank"
+            rel="noopener"
+            ><b>Architecture</b><span>Flows and routes</span></a
+          >
+          <a
+            href="https://github.com/MaryemHadjWannes/glance-trade/blob/main/docs/DEPLOY.md"
+            target="_blank"
+            rel="noopener"
+            ><b>Deploy</b><span>Worker, bot, package</span></a
+          >
+          <a
+            href="https://github.com/MaryemHadjWannes/glance-trade/blob/main/PRIVACY.md"
+            target="_blank"
+            rel="noopener"
+            ><b>Privacy</b><span>What is kept, what reaches a model</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-brand">
+        <img src="/logo.svg" alt="" width="28" height="28" />
+        <div>
+          <b>Glance Trade</b>
+          <span
+            >Built for the Heads Up hackathon by Even Realities, TVM Ventures and Daos Hub, November
+            2026.</span
+          >
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/MaryemHadjWannes" target="_blank" rel="noopener"
+          >GitHub · MaryemHadjWannes</a
+        >
+        <a href="https://github.com/MaryemHadjWannes/glance-trade" target="_blank" rel="noopener"
+          >Source code</a
+        >
+      </div>
+      <p class="copy">
+        © 2026 Maryem Hadj Wannes. Testnet orders, paper bets and read-only data. Not financial advice.
+      </p>
+    </footer>
+
+    <script type="module" src="../src/showcase/main.ts"></script>
+  </body>
+</html>

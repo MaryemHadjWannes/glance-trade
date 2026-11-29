@@ -1,0 +1,28 @@
+{
+  "name": "@hl-glance/glasses",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Even G2 plugin (WebView app): glasses display, input and phone companion page.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "vite build --mode demo --outDir dist-demo",
+    "build:site": "vite build --config vite.site.config.ts",
+    "dev:site": "vite --config vite.site.config.ts",
+    "preview": "vite preview",
+    "pack": "vite build && evenhub pack app.json dist -o glance-trade.ehpk --sdk-ver 0.0.16",
+    "pack:demo": "vite build --mode demo --outDir dist-demo && evenhub pack app.demo.json dist-demo -o glance-trade-demo.ehpk --sdk-ver 0.0.16",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@hl-glance/shared": "*"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "vite": "^8.3.8"
+  }
+}
